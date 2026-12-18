@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%2338e08a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338e08a'/%3E%3C/svg%3E">
 <title>YOLOv8 Object Detection Demo</title>
 <style>
   :root { color-scheme: light dark; }
@@ -29,6 +30,17 @@
   .stats span { background: #1d2b48; border: 1px solid #2c3d61; border-radius: 999px; padding: 5px 11px; }
   .stats b { color: #e6edf7; font-weight: 600; }
   .stats[hidden] { display: none; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: -14px 0 22px; }
+  .badge { background: #16203a; border: 1px solid #24314f; color: #9fb0c9; border-radius: 999px;
+           padding: 5px 11px; font-size: 12.5px; }
+  .fileinput { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+               overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .filepick { background: #24314f; color: #e6edf7; border-radius: 9px; padding: 11px 16px;
+              font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center;
+              max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fileinput:focus-visible + .filepick { outline: 2px solid #7fb0ff; outline-offset: 2px; }
+  .empty { margin-top: 18px; border: 1px dashed #2c3d61; border-radius: 12px; padding: 30px 18px;
+           text-align: center; color: #7d8ea8; font-size: 14px; line-height: 1.6; }
   footer { margin-top: 30px; color: #7d8ea8; font-size: 13px; line-height: 1.7; }
   a { color: #7fb0ff; }
   code { background: #16203a; padding: 2px 6px; border-radius: 6px; font-size: 12px; }
@@ -40,9 +52,16 @@
   <p class="lead">Upload a photo and YOLOv8 draws a box around every object it finds, then lists what it saw.
   This is the API behind my graduation project (real-time object detection with YOLOv8, FastAPI and OpenCV).</p>
 
+  <div class="badges">
+    <span class="badge">YOLOv8n</span>
+    <span class="badge">COCO, 80 classes</span>
+    <span class="badge">Runs in your browser</span>
+  </div>
+
   <div class="card">
     <div class="row">
-      <input type="file" id="file" accept="image/*">
+      <input type="file" id="file" accept="image/*" class="fileinput">
+      <label class="filepick" id="filePick" for="file">Choose a photo</label>
       <button id="run">Detect objects</button>
       <button id="sampleBtn" class="secondary">Try the sample photo</button>
       <button id="liveBtn" class="secondary">Live camera</button>
@@ -52,6 +71,8 @@
       </select>
     </div>
     <div id="status"></div>
+    <div class="empty" id="empty">Pick a photo, or try the sample one.<br>
+      The model runs here in your browser, so the boxes appear in a fraction of a second.</div>
     <div id="out">
       <img id="annotated" alt="Annotated detection result">
       <div class="stats" id="stats" hidden>
@@ -93,6 +114,7 @@ const msEl = document.getElementById('ms');
 const epEl = document.getElementById('ep');
 const sizeEl = document.getElementById('size');
 const objsEl = document.getElementById('objs');
+const emptyEl = document.getElementById('empty');
 const runEl = document.getElementById('run');
 const sampleEl = document.getElementById('sampleBtn');
 
@@ -116,6 +138,7 @@ function setStats(msText, engine, size, count) {
 function showImage(src) {
   imgEl.src = src;
   outEl.style.display = 'block';
+  emptyEl.style.display = 'none';
 }
 
 function showCanvas(canvas) {
@@ -127,12 +150,14 @@ function showCanvas(canvas) {
   }, 'image/jpeg', 0.92);
 }
 
-function showTags(labels) {
+function showTags(items) {
   tagsEl.innerHTML = '';
-  labels.forEach(t => {
+  items.forEach(item => {
+    const name = typeof item === 'string' ? item : item.label;
+    const score = typeof item === 'string' ? null : item.score;
     const s = document.createElement('span');
     s.className = 'tag';
-    s.textContent = t;
+    s.textContent = score === null ? name : name + ' ' + Math.round(score * 100) + '%';
     tagsEl.appendChild(s);
   });
 }
@@ -179,7 +204,7 @@ async function detect(source) {
     const r = await PhotoDetect.detect(source, { lang: langEl.value });
     const total = Math.round(performance.now() - started);
     showCanvas(r.canvas);
-    showTags(r.labels);
+    showTags(r.dets.map((d, i) => ({ label: r.labels[i], score: d.score })));
     setStats(Math.round(r.ms) + ' ms', r.engine, r.inputSize, r.dets.length);
     setStatus('Detected ' + r.dets.length + ' label(s) in ' + Math.round(r.ms)
       + ' ms in your browser (' + r.engine + ', ' + total + ' ms end to end).');
@@ -227,6 +252,11 @@ async function detectOnServer(source, cause) {
 }
 
 document.getElementById('liveBtn').addEventListener('click', () => { window.location.href = '/live'; });
+
+fileEl.addEventListener('change', () => {
+  const f = fileEl.files[0];
+  document.getElementById('filePick').textContent = f ? f.name : 'Choose a photo';
+});
 
 runEl.addEventListener('click', () => {
   const f = fileEl.files[0];

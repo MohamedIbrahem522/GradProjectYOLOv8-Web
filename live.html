@@ -28,7 +28,7 @@
   .status { color: #9fb0c9; font-size: 14px; min-height: 20px; margin-top: 12px; line-height: 1.5; }
   .status.warn { color: #ffcf7a; }
   .stage { position: relative; margin-top: 14px; background: #0a1020; border: 1px solid #24314f;
-           border-radius: 12px; overflow: hidden; min-height: 120px; }
+           border-radius: 12px; overflow: hidden; min-height: 120px; aspect-ratio: 16 / 9; }
   .stage video { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; background: #0a1020; }
   .stage canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
   .stage-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -56,6 +56,9 @@
     button, select { font-size: 15px; }
   }
 
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 18px; }
+  .badge { background: #16203a; border: 1px solid #24314f; color: #9fb0c9; border-radius: 999px;
+           padding: 5px 11px; font-size: 12.5px; }
   .fileinput { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
                overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .filepick { background: #24314f; color: #e6edf7; border-radius: 9px; padding: 11px 16px;
@@ -77,6 +80,11 @@
 <body>
 <div class="wrap">
   <h1 id="tTitle">كشف الأجسام من الكاميرا</h1>
+  <div class="badges">
+    <span class="badge">YOLOv8n</span>
+    <span class="badge">COCO, 80 classes</span>
+    <span class="badge">onnxruntime-web</span>
+  </div>
   <p class="lead" id="tLead">موديل YOLOv8n يشتغل داخل المتصفح على جهازك. وجّه الكاميرا نحو أي شيء، وستتحرك
   الإطارات معه لحظة بلحظة. الصور لا تُرفع إلى السيرفر إطلاقًا، فالكشف يتم على جهازك مباشرة.</p>
 
@@ -732,15 +740,18 @@ function showCanvas(canvas) {
   }, 'image/jpeg', 0.92);
 }
 
-function showTags(labels) {
+function showTags(items) {
   uTagsEl.innerHTML = '';
-  const seen = new Set();
-  for (const name of labels) {
-    if (seen.has(name)) continue;
-    seen.add(name);
+  const best = new Map();
+  for (const item of items) {
+    const name = typeof item === 'string' ? item : item.label;
+    const score = typeof item === 'string' ? null : item.score;
+    if (!best.has(name) || (score !== null && score > best.get(name))) best.set(name, score);
+  }
+  for (const [name, score] of best) {
     const s = document.createElement('span');
     s.className = 'tag';
-    s.textContent = name;
+    s.textContent = score === null ? name : name + ' ' + Math.round(score * 100) + '%';
     uTagsEl.appendChild(s);
   }
 }
@@ -762,7 +773,7 @@ async function detectPhoto(source) {
     setUpload('uploadRunning');
     const r = await PhotoDetect.detect(source, { lang });
     showCanvas(r.canvas);
-    showTags(r.labels);
+    showTags(r.dets.map((d, i) => ({ label: r.labels[i], score: d.score })));
     setUpload('uploadDone', [r.dets.length, Math.round(r.ms), r.engine]);
   } catch (err) {
     await detectOnServer(source, err);
