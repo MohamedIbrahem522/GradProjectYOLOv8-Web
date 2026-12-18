@@ -69,7 +69,7 @@ h1 {
   color: var(--green);
   text-wrap: balance;
 }
-html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.02; }
+html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.18; }
 h1 br { content: ""; }
 .lead { margin: 16px auto 0; font-size: 17px; color: var(--muted); max-width: 42ch; text-align: center; }
 
@@ -157,8 +157,8 @@ footer p { margin: 0 0 4px; }
   .page { padding: 16px 16px 44px; }
   h1 { margin-top: 24px; font-size: 40px; line-height: 1.02; }
   body.camera h1 { margin-top: 12px; }
-  html[dir="rtl"] h1 { font-size: 42px; line-height: 1.08; }
-  html[lang="en"] h1 { font-size: 33px; line-height: 1.06; }
+  html[dir="rtl"] h1 { font-size: 42px; line-height: 1.2; }
+  html[lang="en"] h1 { font-size: 33px; line-height: 1.08; }
   .lead { margin-top: 12px; font-size: 16px; }
   .result { margin-top: 20px; width: 100%; }
   .stage { margin-inline: auto; min-height: 170px; }
@@ -183,8 +183,8 @@ footer p { margin: 0 0 4px; }
     </div>
   </div>
 
-  <h1 id="tTitle">كشف الأجسام<br>في المتصفح</h1>
-  <p class="lead" id="tLead">ارفع صورة أو شغّل الكاميرا، وشوف المربعات على الصورة في لحظة.</p>
+  <h1 id="tTitle">خلّي المتصفح<br>يشوف</h1>
+  <p class="lead" id="tLead">ارفع صورة أو شغّل الكاميرا، وشوف المربعات وهي بتتعرف لحظة بلحظة.</p>
 
   <p class="status" id="status"></p>
 
@@ -246,8 +246,8 @@ const I18N = {
   ar: {
     dir: 'rtl', lang: 'ar', docTitle: 'كشف الأجسام - YOLOv8',
     mark: 'عرض حي',
-    title: 'كشف الأجسام<br>في المتصفح',
-    lead: 'ارفع صورة أو شغّل الكاميرا، وشوف المربعات في لحظة.',
+    title: 'خلّي المتصفح<br>يشوف',
+    lead: 'ارفع صورة أو شغّل الكاميرا، وشوف المربعات وهي بتتعرف لحظة بلحظة.',
     camStart: 'شغّل الكاميرا', camStop: 'أوقف الكاميرا', up: 'ارفع صورة',
     loading: 'بيتم تجهيز الموديل…', working: 'بيتم الكشف…',
     modelFail: 'الموديل مش اتحمّل',
