@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%23e04a2b' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e04a2b'/%3E%3C/svg%3E">
 <title>كشف الأجسام - YOLOv8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 /* YOLOv8 demo: strong type hero, the detected photo as the subject, one calm green family. */
 
@@ -69,7 +72,12 @@ h1 {
   color: var(--green);
   text-wrap: balance;
 }
-html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.18; }
+html[dir="rtl"] h1 {
+  font-family: var(--display-ar, "Reem Kufi"), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.28;
+}
 h1 br { content: ""; }
 .lead { margin: 16px auto 0; font-size: 17px; color: var(--muted); max-width: 42ch; text-align: center; }
 
@@ -157,7 +165,7 @@ footer p { margin: 0 0 4px; }
   .page { padding: 16px 16px 44px; }
   h1 { margin-top: 24px; font-size: 40px; line-height: 1.02; }
   body.camera h1 { margin-top: 12px; }
-  html[dir="rtl"] h1 { font-size: 42px; line-height: 1.2; }
+  html[dir="rtl"] h1 { font-size: 38px; line-height: 1.3; }
   html[lang="en"] h1 { font-size: 33px; line-height: 1.08; }
   .lead { margin-top: 12px; font-size: 16px; }
   .result { margin-top: 20px; width: 100%; }
@@ -183,7 +191,7 @@ footer p { margin: 0 0 4px; }
     </div>
   </div>
 
-  <h1 id="tTitle">خلّي المتصفح<br>يشوف</h1>
+  <h1 id="tTitle">اكتشاف الأجسام<br>في لحظة</h1>
   <p class="lead" id="tLead">ارفع صورة أو شغّل الكاميرا، وشوف المربعات وهي بتتعرف لحظة بلحظة.</p>
 
   <p class="status" id="status"></p>
@@ -246,7 +254,7 @@ const I18N = {
   ar: {
     dir: 'rtl', lang: 'ar', docTitle: 'كشف الأجسام - YOLOv8',
     mark: 'عرض حي',
-    title: 'خلّي المتصفح<br>يشوف',
+    title: 'اكتشاف الأجسام<br>في لحظة',
     lead: 'ارفع صورة أو شغّل الكاميرا، وشوف المربعات وهي بتتعرف لحظة بلحظة.',
     camStart: 'شغّل الكاميرا', camStop: 'أوقف الكاميرا', up: 'ارفع صورة',
     loading: 'بيتم تجهيز الموديل…', working: 'بيتم الكشف…',
