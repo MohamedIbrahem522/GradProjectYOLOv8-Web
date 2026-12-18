@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%23e04a2b' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e04a2b'/%3E%3C/svg%3E">
 <title>كشف الأجسام - YOLOv8</title>
 <style>
-/* YOLOv8 demo: one centered column, flat surfaces, one calm green family. */
+/* YOLOv8 demo: strong type hero, the detected photo as the subject, one calm green family. */
 
 :root {
   --bg: #fbfcfb;
@@ -36,7 +36,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.page { max-width: 720px; margin: 0 auto; padding: 20px 24px 56px; }
+.page { max-width: 960px; margin: 0 auto; padding: 26px 28px 60px; }
 
 /* top bar */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -50,38 +50,27 @@ body {
 }
 .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
 
-/* headline */
+/* headline: the loudest thing on the page */
 h1 {
-  margin: 34px 0 0;
+  margin: 46px 0 0;
   text-align: center;
-  font-size: clamp(30px, 4.4vw, 44px);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: .95;
+  letter-spacing: -0.03em;
   font-weight: 700;
   color: var(--green);
+  text-wrap: balance;
 }
-html[dir="rtl"] h1 { letter-spacing: 0; }
-.lead { margin: 12px auto 0; font-size: 17px; color: var(--muted); max-width: 60ch; text-align: center; }
+html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.04; }
+h1 br { content: ""; }
+.lead { margin: 20px auto 0; font-size: 18px; color: var(--muted); max-width: 60ch; text-align: center; }
 
-/* the two actions, then the result right under them */
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
-.btn {
-  font: inherit; font-size: 15px; font-weight: 600; border-radius: 10px; padding: 12px 20px;
-  border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-}
-.btn.primary { background: var(--green); color: #fff; }
-.btn.primary:hover { background: var(--green-hover); }
-.btn.ghost { background: transparent; color: var(--green); border-color: var(--line); }
-.btn.ghost:hover { background: var(--mint); }
-.btn:disabled { opacity: .5; cursor: default; }
-.btn svg { width: 16px; height: 16px; }
-.fileinput { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
-
-.status { margin: 16px 0 0; font-size: 14px; color: var(--muted); min-height: 22px; text-align: center; }
+.status { margin: 10px 0 0; font-size: 14px; color: var(--muted); min-height: 0; text-align: center; }
 .status.warn { color: var(--green); }
 
-/* result */
-.result { width: fit-content; max-width: 100%; margin: 20px auto 0; }
+/* the photo, then the two actions, then the caption */
+.result { width: fit-content; max-width: 100%; margin: 30px auto 0; }
+.result.wide { width: 100%; }
 .stage {
   position: relative;
   width: fit-content;
@@ -93,41 +82,77 @@ html[dir="rtl"] h1 { letter-spacing: 0; }
   border-radius: var(--radius);
   overflow: hidden;
   min-height: 200px;
+  box-shadow: 0 40px 60px -40px rgba(14, 81, 53, .55);
 }
-.stage .media { display: block; width: auto; max-width: 100%; max-height: 66vh; }
-.stage.camera { width: 100%; aspect-ratio: 16 / 9; background: #0c1f17; }
+.stage .media { display: block; width: auto; max-width: 100%; max-height: 72vh; }
+.stage.camera { width: 100%; aspect-ratio: 16 / 9; background: #0c1f17; box-shadow: none; }
 .stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0c1f17; }
 .stage canvas.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .stage .idle { color: var(--muted); font-size: 14px; text-align: center; padding: 28px 24px; min-width: 260px; }
 
-.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; }
+.btn {
+  font: inherit; font-size: 16px; font-weight: 600; border-radius: 10px; padding: 14px 24px;
+  border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn.primary { background: var(--green); color: #fff; box-shadow: 0 14px 26px -14px rgba(14, 81, 53, .7); }
+.btn.primary:hover { background: var(--green-hover); }
+.btn.ghost { background: transparent; color: var(--green); border-color: var(--line); }
+.btn.ghost:hover { background: var(--mint); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn svg { width: 16px; height: 16px; }
+.fileinput { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+
+/* caption row */
+.cap { margin-top: 18px; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pill {
   display: inline-flex; align-items: center; gap: 7px;
   background: var(--mint); color: var(--green); border-radius: 999px;
   padding: 5px 13px; font-size: 14px; font-weight: 500;
 }
 .pill em { font-style: normal; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-.numbers { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.numbers { margin: 8px 0 0; font-size: 13px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .numbers span + span::before { content: "·"; margin: 0 8px; color: var(--line); }
 
 /* footer */
-footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; text-align: center; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; text-align: center; }
 footer p { margin: 0 0 4px; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 12px; font-size: 14px; }
 .links a { color: var(--green); text-decoration: none; }
 .links a:hover { text-decoration: underline; }
 
-/* phone: same single column, tighter */
+/* cheap motion: the photo lands, the boxes fade in, the caption follows */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes popIn  { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes boxIn  { from { opacity: 0; } to { opacity: 1; } }
+.stage .media { animation: popIn .5s cubic-bezier(.2, .7, .3, 1) both; }
+.stage canvas.overlay { animation: boxIn .45s ease-out both; }
+.pills li { animation: fadeUp .4s ease both; }
+.pills li:nth-child(1) { animation-delay: .04s; }
+.pills li:nth-child(2) { animation-delay: .10s; }
+.pills li:nth-child(3) { animation-delay: .16s; }
+.pills li:nth-child(4) { animation-delay: .22s; }
+.pills li:nth-child(5) { animation-delay: .28s; }
+.pills li:nth-child(6) { animation-delay: .34s; }
+.numbers { animation: fadeUp .4s ease both; animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .stage .media, .stage canvas.overlay, .pills li, .numbers { animation: none !important; }
+}
+
+/* phone: same hierarchy, tighter */
 @media (max-width: 560px) {
-  .page { padding: 16px 18px 44px; }
-  h1 { margin-top: 24px; font-size: 30px; }
-  .lead { font-size: 16px; }
-  .actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 22px; }
-  .btn { justify-content: center; padding: 13px 18px; }
-  .result { width: 100%; }
+  .page { padding: 16px 16px 44px; }
+  h1 { margin-top: 24px; font-size: 40px; line-height: 1.02; }
+  html[dir="rtl"] h1 { font-size: 42px; line-height: 1.08; }
+  html[lang="en"] h1 { font-size: 33px; line-height: 1.06; }
+  .lead { margin-top: 12px; font-size: 16px; }
+  .result { margin-top: 20px; width: 100%; }
   .stage { margin-inline: auto; min-height: 170px; }
-  .stage .media { max-height: 58vh; }
+  .stage .media { max-height: 52vh; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+  .btn { justify-content: center; padding: 12px 10px; font-size: 15px; }
+  .cap { margin-top: 14px; }
   .pills { gap: 7px; }
   footer { margin-top: 34px; }
 }
@@ -145,8 +170,19 @@ footer p { margin: 0 0 4px; }
     </div>
   </div>
 
-  <h1 id="tTitle">كشف الأجسام في المتصفح</h1>
+  <h1 id="tTitle">كشف الأجسام<br>في المتصفح</h1>
   <p class="lead" id="tLead">ارفع صورة أو شغّل الكاميرا، وشوف المربعات على الصورة في لحظة.</p>
+
+  <p class="status" id="status"></p>
+
+  <div class="result" id="shot">
+    <div class="stage" id="stage">
+      <img id="photo" class="media" alt="" hidden>
+      <video id="video" playsinline muted autoplay hidden></video>
+      <canvas id="overlay" class="overlay" hidden></canvas>
+      <div class="idle" id="idle"><span id="idleText">بيتم تجهيز الموديل…</span></div>
+    </div>
+  </div>
 
   <div class="actions">
     <button class="btn primary" id="upBtn" type="button">
@@ -164,15 +200,7 @@ footer p { margin: 0 0 4px; }
     <input type="file" id="file" accept="image/*" class="fileinput">
   </div>
 
-  <p class="status" id="status"></p>
-
-  <div class="result" id="shot">
-    <div class="stage" id="stage">
-      <img id="photo" class="media" alt="" hidden>
-      <video id="video" playsinline muted autoplay hidden></video>
-      <canvas id="overlay" class="overlay" hidden></canvas>
-      <div class="idle" id="idle"><span id="idleText">بيتم تجهيز الموديل…</span></div>
-    </div>
+  <div class="cap">
     <ul class="pills" id="pills"></ul>
     <p class="numbers" id="numbers"></p>
   </div>
@@ -188,6 +216,7 @@ footer p { margin: 0 0 4px; }
   </footer>
 
 </div>
+
 <script src="/static/detector.js"></script>
 <script>
 const API_BASE = 'https://gradprojectyolov8-aren.onrender.com';
@@ -204,7 +233,7 @@ const I18N = {
   ar: {
     dir: 'rtl', lang: 'ar', docTitle: 'كشف الأجسام - YOLOv8',
     mark: 'عرض حي',
-    title: 'كشف الأجسام في المتصفح',
+    title: 'كشف الأجسام<br>في المتصفح',
     lead: 'ارفع صورة أو شغّل الكاميرا، وشوف المربعات في لحظة.',
     camStart: 'شغّل الكاميرا', camStop: 'أوقف الكاميرا', up: 'ارفع صورة',
     loading: 'بيتم تجهيز الموديل…', working: 'بيتم الكشف…',
@@ -223,7 +252,7 @@ const I18N = {
   en: {
     dir: 'ltr', lang: 'en', docTitle: 'Object detection - YOLOv8',
     mark: 'live demo',
-    title: 'Object detection in your browser',
+    title: 'Object detection<br>in your browser',
     lead: 'Upload a photo or turn on the camera and watch the boxes appear.',
     camStart: 'Turn on camera', camStop: 'Turn off camera', up: 'Upload a photo',
     loading: 'Getting the model ready…', working: 'Detecting…',
@@ -325,7 +354,7 @@ function applyLang() {
   document.documentElement.dir = pack.dir;
   document.title = pack.docTitle;
   $('tMark').textContent = pack.mark;
-  $('tTitle').textContent = pack.title;
+  $('tTitle').innerHTML = pack.title;
   $('tLead').textContent = pack.lead;
   $('tFoot1').textContent = pack.foot1;
   $('tFoot2').textContent = pack.foot2;
